@@ -1,0 +1,7 @@
+model,cv_accuracy,cv_accuracy_std,cv_macro_f1,cv_macro_f1_std,cv_log_loss,test_accuracy,test_macro_f1,test_top5_accuracy,test_log_loss
+Gaussian Naive Bayes,0.9949,0.0042,0.9949,0.0042,0.0158,0.9955,0.9954,1.0,0.0156
+Random Forest,0.9932,0.0053,0.9931,0.0053,0.0603,0.9955,0.9955,1.0,0.0528
+Hist Gradient Boosting,0.992,0.0042,0.9921,0.0042,0.0466,0.9886,0.9887,0.9977,0.0415
+SVM (RBF kernel),0.979,0.0103,0.9788,0.0106,0.2285,0.9841,0.984,1.0,0.1891
+Logistic Regression,0.9682,0.0066,0.9678,0.0068,0.2365,0.9727,0.9725,1.0,0.1998
+KNN (k=5),0.9653,0.0121,0.965,0.0124,0.1922,0.9795,0.9793,1.0,0.1363

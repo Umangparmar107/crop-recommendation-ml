@@ -1,0 +1,137 @@
+{
+  "dataset": {
+    "rows": 2200,
+    "crops": 22,
+    "train_rows": 1760,
+    "test_rows": 440
+  },
+  "selection_rule": "highest mean 5-fold CV macro F1; among models within one SD of it, lowest CV log loss",
+  "chosen_model": "Gaussian Naive Bayes",
+  "models": [
+    {
+      "model": "Gaussian Naive Bayes",
+      "cv_accuracy": 0.9949,
+      "cv_accuracy_std": 0.0042,
+      "cv_macro_f1": 0.9949,
+      "cv_macro_f1_std": 0.0042,
+      "cv_log_loss": 0.0158,
+      "test_accuracy": 0.9955,
+      "test_macro_f1": 0.9954,
+      "test_top5_accuracy": 1.0,
+      "test_log_loss": 0.0156
+    },
+    {
+      "model": "Random Forest",
+      "cv_accuracy": 0.9932,
+      "cv_accuracy_std": 0.0053,
+      "cv_macro_f1": 0.9931,
+      "cv_macro_f1_std": 0.0053,
+      "cv_log_loss": 0.0603,
+      "test_accuracy": 0.9955,
+      "test_macro_f1": 0.9955,
+      "test_top5_accuracy": 1.0,
+      "test_log_loss": 0.0528
+    },
+    {
+      "model": "Hist Gradient Boosting",
+      "cv_accuracy": 0.992,
+      "cv_accuracy_std": 0.0042,
+      "cv_macro_f1": 0.9921,
+      "cv_macro_f1_std": 0.0042,
+      "cv_log_loss": 0.0466,
+      "test_accuracy": 0.9886,
+      "test_macro_f1": 0.9887,
+      "test_top5_accuracy": 0.9977,
+      "test_log_loss": 0.0415
+    },
+    {
+      "model": "SVM (RBF kernel)",
+      "cv_accuracy": 0.979,
+      "cv_accuracy_std": 0.0103,
+      "cv_macro_f1": 0.9788,
+      "cv_macro_f1_std": 0.0106,
+      "cv_log_loss": 0.2285,
+      "test_accuracy": 0.9841,
+      "test_macro_f1": 0.984,
+      "test_top5_accuracy": 1.0,
+      "test_log_loss": 0.1891
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.9682,
+      "cv_accuracy_std": 0.0066,
+      "cv_macro_f1": 0.9678,
+      "cv_macro_f1_std": 0.0068,
+      "cv_log_loss": 0.2365,
+      "test_accuracy": 0.9727,
+      "test_macro_f1": 0.9725,
+      "test_top5_accuracy": 1.0,
+      "test_log_loss": 0.1998
+    },
+    {
+      "model": "KNN (k=5)",
+      "cv_accuracy": 0.9653,
+      "cv_accuracy_std": 0.0121,
+      "cv_macro_f1": 0.965,
+      "cv_macro_f1_std": 0.0124,
+      "cv_log_loss": 0.1922,
+      "test_accuracy": 0.9795,
+      "test_macro_f1": 0.9793,
+      "test_top5_accuracy": 1.0,
+      "test_log_loss": 0.1363
+    }
+  ],
+  "agrisense_benchmark": {
+    "test_rows": 400,
+    "crops": 20,
+    "results": [
+      {
+        "model": "AgriSense as deployed",
+        "reference data": "hand-written",
+        "rows": 204,
+        "candidate crops": 60,
+        "top1_accuracy": 0.145,
+        "top5_accuracy": 0.3825
+      },
+      {
+        "model": "AgriSense, shared crops only",
+        "reference data": "hand-written",
+        "rows": 71,
+        "candidate crops": 20,
+        "top1_accuracy": 0.25,
+        "top5_accuracy": 0.605
+      },
+      {
+        "model": "AgriSense formula + training data",
+        "reference data": "training set",
+        "rows": 1760,
+        "candidate crops": 22,
+        "top1_accuracy": 0.98,
+        "top5_accuracy": 1.0
+      },
+      {
+        "model": "Gaussian Naive Bayes (this notebook)",
+        "reference data": "training set",
+        "rows": 1760,
+        "candidate crops": 22,
+        "top1_accuracy": 0.995,
+        "top5_accuracy": 1.0
+      }
+    ]
+  },
+  "permutation_importance": {
+    "humidity": 0.4577,
+    "K": 0.4243,
+    "rainfall": 0.375,
+    "P": 0.168,
+    "N": 0.1495,
+    "temperature": 0.089,
+    "ph": 0.0552
+  },
+  "versions": {
+    "python": "3.14.6",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  }
+}
