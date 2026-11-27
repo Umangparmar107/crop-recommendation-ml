@@ -1,0 +1,3 @@
+# Keep the dataset byte-identical to the Kaggle download (SHA-256 in data/README.md):
+# never convert its Windows line endings.
+data/*.csv -text
